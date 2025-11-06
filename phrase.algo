@@ -1,0 +1,40 @@
+Algorithme CompterPhrase
+Variables
+    caractere : caractère
+    longueur, mots, voyelles : entier
+    precedent_espace : booléen
+
+Début
+    longueur ← 0
+    mots ← 0
+    voyelles ← 0
+    precedent_espace ← VRAI
+
+    Écrire("Saisir une phrase se terminant par un point :")
+    Lire(caractere)
+
+    TANT QUE caractere ≠ '.'
+        longueur ← longueur + 1
+
+        SI caractere = ' ' ALORS
+            precedent_espace ← VRAI
+        SINON
+            SI precedent_espace = VRAI ALORS
+                mots ← mots + 1
+            FIN SI
+
+            SI caractere = 'a' OU caractere = 'e' OU caractere = 'i' OU caractere = 'o' OU caractere = 'u' OU caractere = 'y' OU
+               caractere = 'A' OU caractere = 'E' OU caractere = 'I' OU caractere = 'O' OU caractere = 'U' OU caractere = 'Y' ALORS
+                voyelles ← voyelles + 1
+            FIN SI
+
+            precedent_espace ← FAUX
+        FIN SI
+
+        Lire(caractere)
+    FIN TANT QUE
+
+    Écrire("Longueur de la phrase : ", longueur)
+    Écrire("Nombre de mots : ", mots)
+    Écrire("Nombre de voyelles : ", voyelles)
+Fin
